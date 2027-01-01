@@ -90,7 +90,7 @@ Folder names may show in lower case on Linux. That's fine, because ScummVM match
 
 ## Building from source
 
-`build.sh` downloads the pinned ScummVM 2026.4.0 source (and on macOS, SDL2 2.30.12) and checks their
+`build.sh` downloads the pinned ScummVM 2026.4.0 source (and on macOS and Windows, SDL2 2.30.12) and checks their
 SHA-256 sums. It then applies `patches/*.patch` in order and builds a Director-only ScummVM into `build/`.
 Nothing is installed system-wide.
 
@@ -110,7 +110,7 @@ Fedora: `gcc-c++ make patch SDL2-devel curl`. Arch: `base-devel sdl2 curl`.
 
 **Windows (MSYS2 MINGW64 shell):**
 ```bash
-pacman -S --needed base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-SDL2 curl
+pacman -S --needed base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-zlib curl
 ./build.sh
 ```
 

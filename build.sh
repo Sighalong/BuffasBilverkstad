@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build a patched, Director-only ScummVM for Mulle Meck bygger bilar.
-# Downloads the pinned ScummVM (and on macOS, SDL2) sources into build/,
+# Downloads the pinned ScummVM (and on macOS and Windows, SDL2) sources into build/,
 # applies patches/*.patch and compiles. Nothing is installed system-wide.
 #
 #   ./build.sh            build into build/scummvm-2026.4.0/scummvm
@@ -57,7 +57,10 @@ if [[ $OS == Darwin ]]; then
 		rm -f scummvm-$SVM_VER/scummvm
 		echo "$MACOSX_DEPLOYMENT_TARGET" > macos-target
 	fi
-	# Static SDL2 with a small Cocoa cursor fix, so the app needs no Homebrew.
+fi
+if [[ $OS == Darwin || $OS == MINGW* ]]; then
+	# Static SDL2 with a small Cocoa cursor fix, so the program needs no Homebrew or extra DLLs
+	# (MSYS2's own SDL2 is a wrapper that also needs SDL3.dll).
 	fetch "$SDL_URL" "$SDL_SHA" SDL2-$SDL_VER.tar.gz
 	if [[ ! -x deps/bin/sdl2-config ]]; then
 		rm -rf SDL2-$SDL_VER

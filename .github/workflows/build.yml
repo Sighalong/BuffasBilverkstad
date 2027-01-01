@@ -75,7 +75,7 @@ jobs:
           update: true
           install: >-
             base-devel curl zip
-            mingw-w64-x86_64-toolchain mingw-w64-x86_64-SDL2
+            mingw-w64-x86_64-toolchain mingw-w64-x86_64-zlib
       - name: Keep line endings as they are
         shell: pwsh
         run: git config --global core.autocrlf false
