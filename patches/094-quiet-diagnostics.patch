@@ -1,0 +1,109 @@
+From aaedcc81c8a0c6fabfca7c0ddde95e9cdb24eacc Mon Sep 17 00:00:00 2001
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 19:44:45 +0100
+Subject: [PATCH] director: Mulle diagnostics are quiet unless asked for
+
+MDIAG lines are off by default, except for uncaught Lingo errors.
+MULLE_DIAG=1 or mdiag=1 in scummvm.ini turns them on, and so does any of
+the MULLE_* test aids. The road topology line now follows the level too.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ engines/director/castmember/text.cpp |  5 +++--
+ engines/director/lingo/lingo.cpp     |  4 ++--
+ engines/director/mullediag.cpp       | 13 +++++++++++--
+ engines/director/mullediag.h         |  3 ++-
+ 4 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/engines/director/castmember/text.cpp b/engines/director/castmember/text.cpp
+index b33096f..567a3fa 100644
+--- a/engines/director/castmember/text.cpp
++++ b/engines/director/castmember/text.cpp
+@@ -30,6 +30,7 @@
+ #include "director/cast.h"
+ #include "director/channel.h"
+ #include "director/movie.h"
++#include "director/mullediag.h"
+ #include "director/score.h"
+ #include "director/sprite.h"
+ #include "director/window.h"
+@@ -781,12 +782,12 @@ Datum TextCastMember::getField(int field) {
+ 		d = getText().encode(Common::kUtf8);
+ 		{
+ 			CastMemberInfo *ci = _cast->getCastMemberInfo(_castId);
+-			if (ci && ci->name.hasPrefix("30t")) {
++			if (mdiagLevel() >= 2 && ci && ci->name.hasPrefix("30t")) {
+ 				uint blocked = 0;
+ 				for (uint i = 0; i < _ptext.size(); i++)
+ 					if (charToNum(_ptext[i]) >= 240)
+ 						blocked++;
+-				warning("MULLEDIAG topology '%s' chars %u blocked %u", ci->name.c_str(), _ptext.size(), blocked);
++				MDIAG(2, "text", "topology '%s' chars %u blocked %u", ci->name.c_str(), _ptext.size(), blocked);
+ 			}
+ 		}
+ 		break;
+diff --git a/engines/director/lingo/lingo.cpp b/engines/director/lingo/lingo.cpp
+index d2f0dbd..bfd2fe9 100644
+--- a/engines/director/lingo/lingo.cpp
++++ b/engines/director/lingo/lingo.cpp
+@@ -809,7 +809,7 @@ void Lingo::lingoError(const char *s, ...) {
+ 		_caughtError = true;
+ 	} else {
+ 		warning("BUILDBOT: Uncaught Lingo error: %s", buf);
+-		MDIAG(1, "error", "%s | movie %s | stack: %s", buf, _vm->getCurrentMovie() ? _vm->getCurrentMovie()->getMacName().c_str() : "?", formatCallStack(_state->pc).c_str());
++		MDIAG(0, "error", "%s | movie %s | stack: %s", buf, _vm->getCurrentMovie() ? _vm->getCurrentMovie()->getMacName().c_str() : "?", formatCallStack(_state->pc).c_str());
+ 		if (_state->me.type == OBJECT && _state->me.u.obj) {
+ 			// The receiver's properties tell which behavior parameters led here.
+ 			AbstractObject *obj = _state->me.u.obj;
+@@ -821,7 +821,7 @@ void Lingo::lingoError(const char *s, ...) {
+ 					val = val.substr(0, 80) + "...";
+ 				props += Common::String::format(" %s=%s", name.c_str(), val.c_str());
+ 			}
+-			MDIAG(1, "error", "me (%s):%s", obj->getName().c_str(), props.c_str());
++			MDIAG(0, "error", "me (%s):%s", obj->getName().c_str(), props.c_str());
+ 		}
+ 		debug("Movie: %s", _vm->getCurrentMovie()->getArchive()->getPathName().toString(Common::Path::kNativeSeparator).c_str());
+ 		debugN("%s", formatCallStack(_state->pc).c_str());
+diff --git a/engines/director/mullediag.cpp b/engines/director/mullediag.cpp
+index e5ea4b3..dc75ecc 100644
+--- a/engines/director/mullediag.cpp
++++ b/engines/director/mullediag.cpp
+@@ -1,3 +1,5 @@
++#define FORBIDDEN_SYMBOL_EXCEPTION_getenv
++
+ #include "common/config-manager.h"
+ #include "common/system.h"
+ #include "director/mullediag.h"
+@@ -6,8 +8,15 @@ namespace Director {
+ 
+ int mdiagLevel() {
+ 	static int level = -1;
+-	if (level < 0)
+-		level = ConfMan.hasKey("mdiag") ? ConfMan.getInt("mdiag") : 1;
++	if (level < 0) {
++		const char *env = getenv("MULLE_DIAG");
++		if (env)
++			level = atoi(env);
++		else if (ConfMan.hasKey("mdiag"))
++			level = ConfMan.getInt("mdiag");
++		else // the test aids report through these lines
++			level = getenv("MULLE_SHOTS") || getenv("MULLE_CLICKS") || getenv("MULLE_EVAL") || getenv("MULLE_QUITAFTER") ? 1 : 0;
++	}
+ 	return level;
+ }
+ 
+diff --git a/engines/director/mullediag.h b/engines/director/mullediag.h
+index 1b36337..9b53204 100644
+--- a/engines/director/mullediag.h
++++ b/engines/director/mullediag.h
+@@ -1,5 +1,6 @@
+ /* Mulle Meck diagnostics: one-line, level-gated "MDIAG <area>:" log lines.
+- * ConfMan key "mdiag" in scummvm.ini [scummvm]: 0 = off, 1 = events (default), 2 = + hover/cursor/frame detail. */
++ * Level from MULLE_DIAG, or "mdiag" in scummvm.ini [scummvm]: 0 = uncaught Lingo errors only (default),
++ * 1 = events (default when a MULLE_* test aid is set), 2 = + hover/cursor/frame detail. */
+ #ifndef DIRECTOR_MULLEDIAG_H
+ #define DIRECTOR_MULLEDIAG_H
+ 
+-- 
+2.54.0 (Apple Git-157)
+

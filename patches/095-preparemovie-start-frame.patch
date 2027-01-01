@@ -1,0 +1,51 @@
+From 3a99d649b158ad037200021cf70cb7c0a525cf3a Mon Sep 17 00:00:00 2001
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 19:47:25 +0100
+Subject: [PATCH] director: in prepareMovie the frame is the one the movie
+ starts at
+
+After go("load", "06") the frame and the frameLabel still gave frame 1
+in prepareMovie. Mulle Meck's album picks its mode there from the
+frameLabel, so the page for loading a car ran in save mode: a saved car
+couldn't be loaded, and importing a car file wrote over it.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ engines/director/lingo/lingo-the.cpp | 4 ++--
+ engines/director/score.h             | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/engines/director/lingo/lingo-the.cpp b/engines/director/lingo/lingo-the.cpp
+index 33889e3..499d4f2 100644
+--- a/engines/director/lingo/lingo-the.cpp
++++ b/engines/director/lingo/lingo-the.cpp
+@@ -635,11 +635,11 @@ Datum Lingo::getTheEntity(int entity, Datum &id, int field) {
+ 		d = _floatPrecision;
+ 		break;
+ 	case kTheFrame:
+-		d = (int)score->getCurrentFrameNum();
++		d = (int)score->getLingoFrameNum();
+ 		break;
+ 	case kTheFrameLabel:
+ 		d.type = STRING;
+-		d.u.s = new Common::String(score->getFrameLabel(score->getCurrentFrameNum()));
++		d.u.s = new Common::String(score->getFrameLabel(score->getLingoFrameNum()));
+ 		break;
+ 	case kTheFramePalette:
+ 		d = score->getCurrentPalette().toMultiplex();
+diff --git a/engines/director/score.h b/engines/director/score.h
+index 5662d7f..ce0cd94 100644
+--- a/engines/director/score.h
++++ b/engines/director/score.h
+@@ -98,6 +98,8 @@ public:
+ 
+ 	void setCurrentFrame(uint16 frameId);
+ 	uint16 getCurrentFrameNum() { return _curFrameNumber; }
++	// In prepareMovie the first frame isn't loaded yet; Lingo sees the one the movie starts at
++	uint16 getLingoFrameNum() { return _playState == kPlayLoaded && _nextFrame ? _nextFrame : _curFrameNumber; }
+ 	int getNextFrame() { return _nextFrame; }
+ 	uint16 getFramesNum() { return _numFrames; }
+ 	bool applyPendingJump();
+-- 
+2.54.0 (Apple Git-157)
+

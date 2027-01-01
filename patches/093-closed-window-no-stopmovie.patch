@@ -1,0 +1,39 @@
+From 5026a5532ad65e493b19d5d1d08fe56b916a993e Mon Sep 17 00:00:00 2001
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 19:40:14 +0100
+Subject: [PATCH] director: a closed window does not run stopMovie when it
+ opens again
+
+Setting the fileName of a closed window to its movie again ran that
+movie's stopMovie in the middle of the script opening the window. In Mulle
+Meck's album the shared stopMovie ended the album's own director (gDir),
+so the second export or import stopped the game.
+
+Director calls stopMovie in a window only when its movie plays to the end
+or branches to another movie, not when the window was closed.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ engines/director/window.cpp | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/engines/director/window.cpp b/engines/director/window.cpp
+index c72c601..3d5a9ce 100644
+--- a/engines/director/window.cpp
++++ b/engines/director/window.cpp
+@@ -536,7 +536,11 @@ void Window::ensureMovieIsLoaded() {
+ 	if (_currentMovie) {
+ 		if (!_lingoState->callstack.empty())
+ 			freezeLingoState();
+-		_currentMovie->getScore()->stopPlay();
++		// A closed window has already stopped. Its stopMovie would run now, in the
++		// middle of the script that opens the window again, and could take down
++		// globals the stage still uses (Mulle Meck's album: gDir).
++		if (_isStage || _window->isVisible())
++			_currentMovie->getScore()->stopPlay();
+ 	}
+ 
+ 	loadNextMovie();
+-- 
+2.54.0 (Apple Git-157)
+

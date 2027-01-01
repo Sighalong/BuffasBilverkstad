@@ -1,0 +1,49 @@
+From 03d66e0a5a93d661d86cb1b863d7ff808fcede93 Mon Sep 17 00:00:00 2001
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 19:49:01 +0100
+Subject: [PATCH] director: deleteProp tells in the result whether it removed
+ anything
+
+deleteProp returns 1 or 0 for a property list (as in ScummVM master,
+GPL), and the value of a list command that nobody takes becomes the
+result. Mulle Meck's removeJunkPart asks for it; without an answer every
+saved car stopped at "(RemoveJunk/User) Part not found" when loaded.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ engines/director/lingo/lingo-builtins.cpp | 1 +
+ engines/director/lingo/lingo-code.cpp     | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/engines/director/lingo/lingo-builtins.cpp b/engines/director/lingo/lingo-builtins.cpp
+index a9d8055..bf53caa 100644
+--- a/engines/director/lingo/lingo-builtins.cpp
++++ b/engines/director/lingo/lingo-builtins.cpp
+@@ -1037,6 +1037,7 @@ void LB::b_deleteProp(int nargs) {
+ 		if (index > 0) {
+ 			list.u.parr->arr.remove_at(index - 1);
+ 		}
++		g_lingo->push(Datum(index > 0 ? 1 : 0));
+ 		break;
+ 	}
+ 	default:
+diff --git a/engines/director/lingo/lingo-code.cpp b/engines/director/lingo/lingo-code.cpp
+index ba29f8e..6d45772 100644
+--- a/engines/director/lingo/lingo-code.cpp
++++ b/engines/director/lingo/lingo-code.cpp
+@@ -1872,7 +1872,11 @@ void LC::call(const Symbol &funcSym, int nargs, bool allowRetVal) {
+ 			if (stackSize == stackSizeBefore + 1) {
+ 				if (!allowRetVal) {
+ 					Datum extra = g_lingo->pop();
+-					warning("Builtin '%s' dropping return value: %s", funcSym.name->c_str(), extra.asString(true).c_str());
++					// The value of a list command nobody takes becomes the result, as with handlers
++					if (funcSym.type == HBLTIN_LIST)
++						g_lingo->_theResult = extra;
++					else
++						warning("Builtin '%s' dropping return value: %s", funcSym.name->c_str(), extra.asString(true).c_str());
+ 				}
+ 			} else if (stackSize == stackSizeBefore) {
+ 				// A builtin that failed its type check pushes nothing. Director shows a
+-- 
+2.54.0 (Apple Git-157)
+
