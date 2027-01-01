@@ -53,3 +53,6 @@ scummvm
 scummvm.ini
 *.log
 .DS_Store
+
+# Local-only privacy patterns (host and project names)
+.privacy-patterns
