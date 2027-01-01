@@ -5,6 +5,7 @@
 #
 #   ./build.sh            build into build/scummvm-2026.4.0/scummvm
 #   JOBS=4 ./build.sh     limit parallel jobs
+#   MACOSX_DEPLOYMENT_TARGET=12.0 ./build.sh   oldest macOS the build runs on (default 11.0)
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
@@ -47,6 +48,15 @@ fi
 CONF=(--disable-all-engines --enable-engine=director --enable-release --disable-debug)
 
 if [[ $OS == Darwin ]]; then
+	# Without a target the build only runs on the macOS version it was made on. SDL2 and
+	# ScummVM are rebuilt from scratch when the target changes.
+	export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-11.0}
+	if [[ $(cat macos-target 2>/dev/null) != "$MACOSX_DEPLOYMENT_TARGET" ]]; then
+		rm -rf deps SDL2-$SDL_VER scummvm-$SVM_VER/config.mk
+		[[ ! -f scummvm-$SVM_VER/scummvm ]] || find scummvm-$SVM_VER \( -name '*.o' -o -name '*.a' \) -delete
+		rm -f scummvm-$SVM_VER/scummvm
+		echo "$MACOSX_DEPLOYMENT_TARGET" > macos-target
+	fi
 	# Static SDL2 with a small Cocoa cursor fix, so the app needs no Homebrew.
 	fetch "$SDL_URL" "$SDL_SHA" SDL2-$SDL_VER.tar.gz
 	if [[ ! -x deps/bin/sdl2-config ]]; then
