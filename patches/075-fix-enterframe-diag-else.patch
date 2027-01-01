@@ -1,7 +1,7 @@
 From d47e55624eb11cf80236116d4f56a63058fce237 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 08:56:13 +0200
-Subject: [PATCH] director: fix 0066 diag that sent D6 enterFrame twice
+Subject: [PATCH] director: fix the 072 diag that sent D6 enterFrame twice
  (dangling else)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

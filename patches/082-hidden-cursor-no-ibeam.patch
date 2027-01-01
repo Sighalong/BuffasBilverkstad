@@ -1,5 +1,5 @@
 From 9a92b1afd4c89387a94bc06aeb2d97bfeb7089c4 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 10:11:13 +0200
 Subject: [PATCH] macgui: keep a hidden cursor hidden over editable text
 

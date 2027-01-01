@@ -1,9 +1,9 @@
 From f177281fe3541ac7c659d808f9a6899d02cb4d73 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 20:25:39 +0200
 Subject: [PATCH] director: sound cue point names are Pascal strings
 
-Found by dev C (round-4 analysis): Lingo compared "Mulle" against "\x05Mulle".
+Lingo compared "Mulle" against "\x05Mulle".
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---

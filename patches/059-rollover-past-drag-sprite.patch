@@ -1,5 +1,5 @@
 From 8b586b91c268e9a6e388b9c588afda0add5bf7a9 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 20:01:23 +0200
 Subject: [PATCH] director: D6 mouseEnter/Leave go to the topmost sprite with a
  rollover handler

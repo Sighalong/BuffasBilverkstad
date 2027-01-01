@@ -1,7 +1,7 @@
 From 74ae02fa8f23380bb40bed623c29109cad7a1a46 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:39:37 +0200
-Subject: [PATCH] 0007 sound load diagnostics (dev B)
+Subject: [PATCH] sound load diagnostics
 
 ---
  engines/director/castmember/sound.cpp |  3 +++

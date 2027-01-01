@@ -1,5 +1,5 @@
 From 16ea263fa05a88abc6e401d34049563f9312ba0b Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 20:35:18 +0200
 Subject: [PATCH] director: member name lookup falls back to Lingo string
  equality

@@ -1,7 +1,7 @@
 From cda00b55592f9825b12e96542290dfd5ed4be02b Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:53:01 +0200
-Subject: [PATCH] 0026 STXT text is read as exactly strLen bytes, keeping NUL
+Subject: [PATCH] STXT text is read as exactly strLen bytes, keeping NUL
  bytes (driving topology maps were cut at the first NUL)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,5 +1,5 @@
 From f08746d790326e746f1ce01de6657f3be5ed78b1 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 08:41:52 +0200
 Subject: [PATCH] diag: log D6 tempo changes and frames slower than 100 ms by
  stage

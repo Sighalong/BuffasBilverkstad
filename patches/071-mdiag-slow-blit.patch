@@ -1,5 +1,5 @@
 From 1b8335e1ab737144208a2d7412ddee48b6539996 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 21:21:10 +0200
 Subject: [PATCH] diag: log sprite blits slower than 40 ms
 

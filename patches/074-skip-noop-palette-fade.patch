@@ -1,5 +1,5 @@
 From 6d87c316498efc58279aa46216eb3bd6ed6f74e8 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 08:51:44 +0200
 Subject: [PATCH] director: skip a D6 palette fade whose colors are already on
  screen

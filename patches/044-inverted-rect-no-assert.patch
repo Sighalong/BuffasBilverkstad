@@ -1,7 +1,7 @@
 From 2749668f8b29c43ac3ec2ea17e0015f16e1cc718 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:15:14 +0200
-Subject: [PATCH] 0029 inside()/intersect() treat inverted rects as empty
+Subject: [PATCH] inside()/intersect() treat inverted rects as empty
  instead of asserting (crash in rect.h)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

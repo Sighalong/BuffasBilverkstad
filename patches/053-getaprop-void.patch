@@ -1,5 +1,5 @@
 From d9a0d07b2d37144d11c055b5505dcede65cc45b8 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 19:09:36 +0200
 Subject: [PATCH] director: getaProp on a non-list returns VOID instead of
  halting

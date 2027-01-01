@@ -1,7 +1,7 @@
 From a4f716f69c250a8265af175f68ab5a58ff44fa25 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:46:39 +0200
-Subject: [PATCH] 0025 ignore a mouse release with no press in the game window
+Subject: [PATCH] ignore a mouse release with no press in the game window
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---

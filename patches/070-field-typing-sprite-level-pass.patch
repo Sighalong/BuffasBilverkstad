@@ -1,5 +1,5 @@
 From b0b794734eb3656f21c4e3f29136d48b84def02a Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 21:21:10 +0200
 Subject: [PATCH] director: a frame/movie keyDown that doesn't pass no longer
  eats typing into an editable field

@@ -1,11 +1,11 @@
 From ed8639b85f071415b6aaf93d15a200a2e522f0f6 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 10:13:30 +0200
 Subject: [PATCH] director: D6 frame without a sprite in a channel ends Lingo
  changes to it
 
 Mulle Meck 86's car, drawn by Lingo into empty-span channels, stayed on
-top of the Leave ignition picture (visible now that 0067 holds it).
+top of the Leave ignition picture (visible now that 073 holds it).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---

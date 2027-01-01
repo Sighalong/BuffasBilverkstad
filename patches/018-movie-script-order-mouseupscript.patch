@@ -1,7 +1,7 @@
 From 31f3f93eb67b6a6862da77ca1d0e90c18b3d6ea9 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:18:26 +0200
-Subject: [PATCH] 0018 D6: lowest-numbered movie script wins for
+Subject: [PATCH] D6: lowest-numbered movie script wins for
  events/handlers; mouseUpScript still runs on release outside the clicked
  sprite
 

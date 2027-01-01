@@ -1,7 +1,7 @@
 From 3706870d57dafaf09f9acadf5d6c4fadcc8a53d9 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:56:32 +0200
-Subject: [PATCH] 0032 scrollTop of text member scrolls the widget (reapplied
+Subject: [PATCH] scrollTop of text member scrolls the widget (reapplied
  when the widget is rebuilt)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

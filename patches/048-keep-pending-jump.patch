@@ -1,5 +1,5 @@
 From 6083a75e0e8f0fea2583961ae0edb6dfdd24245e Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:33:43 +0200
 Subject: [PATCH] director: don't let go-to-current-frame cancel a pending jump
 

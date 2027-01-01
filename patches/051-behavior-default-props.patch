@@ -1,5 +1,5 @@
 From 0eed777afa0a345543c136c0b409618df49baa6d Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:57:32 +0200
 Subject: [PATCH] director: give behavior properties their
  getPropertyDescriptionList defaults

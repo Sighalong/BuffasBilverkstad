@@ -1,7 +1,7 @@
 From 25f5dc300cef89cb375c4ac1bf5a76db23e1eedb Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:48:18 +0200
-Subject: [PATCH] 0031 fold temporary 05 diag lines into MDIAG sprite/shot
+Subject: [PATCH] fold temporary 05 diag lines into MDIAG sprite/shot
  areas
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

@@ -1,5 +1,5 @@
 From e471dc507b14c89be9e922350f4ec2256c085d65 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 09:02:16 +0200
 Subject: [PATCH] director: text foreColor also sets the run color used when
  text is set later

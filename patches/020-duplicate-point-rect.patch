@@ -1,7 +1,7 @@
 From 4c871cf3c470e5cb5fd34ed290226abd689ad312 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:23:47 +0200
-Subject: [PATCH] 0020 duplicate() and Datum::clone handle POINT/RECT (driving
+Subject: [PATCH] duplicate() and Datum::clone handle POINT/RECT (driving
  crash in 05.DXR)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

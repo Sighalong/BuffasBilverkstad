@@ -1,7 +1,7 @@
 From c608c19bb5fc152088c1f20c979649141581c23c Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:57:12 +0200
-Subject: [PATCH] 0015 callBehaviorHandler: no pop when handler left no result
+Subject: [PATCH] callBehaviorHandler: no pop when handler left no result
 
 ---
  engines/director/lingo/lingo-builtins.cpp | 7 +++++++

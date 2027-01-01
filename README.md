@@ -35,30 +35,26 @@ plays: the name screen, garage, junkyard, yard, driving and destinations.
 
 ## Quick start
 
-**macOS (Apple Silicon):**
-1. Download `BuffasBilverkstad-<version>-macOS-arm64.zip` from
-   [Releases](https://github.com/Sighalong/BuffasBilverkstad/releases/latest) and unzip it.
-2. Put your `.iso` next to `Buffas Bilverkstad.app` and double-click `Copy game from ISO.command`. It copies the
-   game to *Documents/Mulle game* (or see [Preparing the game files](#preparing-the-game-files) for a CD).
-3. Open `Buffas Bilverkstad.app`. It isn't notarized, so the first time, allow it under *System Settings →
-   Privacy & Security → Open Anyway*. The same applies to the `.command` file.
-4. Click *Add Game…*, choose the game folder, then click *Start*.
+1. Download the package for your computer from
+   [Releases](https://github.com/Sighalong/BuffasBilverkstad/releases/latest) and unpack it.
+2. Copy the game from your disc or `.iso` (see [Preparing the game files](#preparing-the-game-files)). On a Mac, put
+   the `.iso` next to the app and double-click `Copy game from ISO.command`.
+3. Start *Buffas Bilverkstad*, click *Add Game…*, choose the game folder, then click *Start*.
 
-**Other platforms:** [build from source](#building-from-source), then run:
-
-```bash
-./run.sh /path/to/game
-```
+The programs aren't signed by Apple or Microsoft, so the first start needs an extra click. The
+[install guide](INSTALL.md) shows how.
 
 ## Requirements
 
-| | Ready-made download | Build from source |
+| | Download | Tested |
 |---|---|---|
-| **macOS** | Apple Silicon (arm64) | Apple Silicon or Intel, with the Xcode command line tools |
-| **Linux** | not available | A C++ compiler, `make`, `patch`, `curl` and the SDL2 development files |
-| **Windows** | not available | [MSYS2](https://www.msys2.org) with the MINGW64 toolchain and SDL2 |
+| **macOS 11 or newer**, Apple Silicon | `…-macOS-arm64.zip` | played |
+| **macOS 11 or newer**, Intel | `…-macOS-x86_64.zip` | start-tested only |
+| **Windows 10 or newer**, 64-bit | `…-Windows-x86_64.zip` | start-tested only |
+| **Linux**, 64-bit, 2022 or newer, with SDL2 | `…-Linux-x86_64.tar.gz` | start-tested only |
 
-macOS builds are tested. Linux and Windows builds are untested so far.
+"Start-tested" means that the program starts on a clean machine. The game itself has been played on Apple Silicon
+only, with the same engine code. Tell us how it goes on yours!
 
 ## Preparing the game files
 
@@ -98,7 +94,8 @@ Folder names may show in lower case on Linux. That's fine, because ScummVM match
 SHA-256 sums. It then applies `patches/*.patch` in order and builds a Director-only ScummVM into `build/`.
 Nothing is installed system-wide.
 
-**macOS.** Homebrew isn't needed. SDL2 is built statically with a small cursor fix.
+**macOS.** Homebrew isn't needed. SDL2 is built statically with a small cursor fix. The result runs on macOS 11 and
+newer; `MACOSX_DEPLOYMENT_TARGET=12.0 ./build.sh` changes that.
 ```bash
 xcode-select --install   # once, if you don't have the command line tools
 ./build.sh
@@ -125,38 +122,45 @@ build with the Director engine enabled:
 for p in patches/*.patch; do patch -p1 < "$p"; done
 ```
 
-**Packaging (macOS).** `tools/package-macos.sh v0.1.2` turns a build into the release zip and its `.sha256`.
-It refuses to package if a local path or user name would ship.
+**Packaging.** `tools/package-macos.sh v1.0.0` (macOS) or `tools/package-generic.sh v1.0.0` (Linux, Windows) turns a
+build into the download and its `.sha256`. They refuse to pack local paths, user names or game files. GitHub Actions
+(`.github/workflows/build.yml`) does this for every platform when a version tag is pushed.
 
 ## Running
 
 ```bash
 ./run.sh /path/to/game            # play
-./run.sh /path/to/game --trace    # play and write a Lingo trace to build/run.log
+./run.sh /path/to/game --log      # play and write the main events to build/run.log
+./run.sh /path/to/game --trace    # play and write a full Lingo trace to build/run.log
 ```
 
 - `run.sh` uses `build/scummvm-2026.4.0/scummvm` if you built it. Otherwise it uses `Buffas Bilverkstad.app`
   when the app is in the same folder.
 - `run.sh` keeps everything next to itself: the config in `scummvm.ini` and saved games in `saves/`.
 - The patched binary also works like any other ScummVM: start it, choose *Add Game…* and select the game folder.
-- On Windows, start `build/scummvm-2026.4.0/scummvm.exe` from the MINGW64 shell (it needs the MSYS2 DLLs on
-  `PATH`). `run.sh` is untested under MSYS2.
+- On Windows, start a build you made yourself from the MINGW64 shell (it needs the MSYS2 DLLs on `PATH`).
 
 ## Status and known issues
 
-The current release is **v0.1.2**: 92 engine patches (001–092) against ScummVM 2026.4.0, plus one SDL2
-fix on macOS. It's an early release. The game is playable from start to end: name screen, intro, garage, junkyard, yard,
-driving, destinations and the credits.
+The game can be played from start to end: name screen, intro, garage, junkyard, yard, driving, all the places you can
+visit, the car show, the photo album, and the credits. 96 patches against ScummVM 2026.4.0 make that possible, plus
+one SDL2 fix on macOS.
+
+Every place has been run automatically with each of its outcomes, and none gave an error. Not all of them have been
+played by hand.
 
 Known issues:
-- Not every destination has been played through (82–84, 87–91 and 93 are untested).
-- Some conversations (Figge, Ferre) may be cut short.
-- Race-track high-score names may not be shown.
-- Quitting while a scene is playing asks a "quit anyway?" question.
-- Printing the diploma (PrintOMatic Xtra) does nothing.
-- Startup may show a white window for a few seconds before the logo.
+- Names may be missing on the race track's high-score board.
+- A few conversations may be cut short.
+- Closing the window while a scene is playing asks a "quit anyway?" question.
+- Printing the diploma does nothing.
+- The window can stay white for a few seconds at start.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+
+**What about the official ScummVM?** Its developers are also working on this game. In January 2027 their development
+version couldn't drive the car yet, because it doesn't read the arrow keys the way the game asks for them. Once an
+official release plays the whole game, use that instead.
 
 ## How it works
 
@@ -173,10 +177,9 @@ Director 6 behaviour it relies on, including:
 Every patch is a plain diff against ScummVM 2026.4.0 with a descriptive header:
 
 - [docs/PATCHES.md](docs/PATCHES.md) has one line per patch: what it fixes and which files it touches.
-- [docs/INVESTIGATION.md](docs/INVESTIGATION.md) is the full log of how each bug was found.
-  Older entries use 4-digit development numbers; [docs/PATCH-NUMBERS.md](docs/PATCH-NUMBERS.md) maps them to the current ones.
+- [docs/INVESTIGATION.md](docs/INVESTIGATION.md) explains what went wrong in the game and why.
 - [docs/DIAG-FLAGS.md](docs/DIAG-FLAGS.md) covers the opt-in diagnostics for developers: `MDIAG` log lines and
-  the `MULLE_*` test variables. They are inactive unless you turn them on.
+  the `MULLE_*` test variables. They are off unless you turn them on.
 
 ## Repository layout
 
@@ -188,7 +191,8 @@ Every patch is a plain diff against ScummVM 2026.4.0 with a descriptive header:
 | `patches/NNN-*.patch` | Engine patches, applied in numeric order (`diag-`/`mdiag-` patches add opt-in diagnostics) |
 | `patches/sdl/` | macOS-only SDL2 fix (hidden Cocoa cursor) |
 | `tools/copy-game-from-iso.sh` | Copies the game out of the `.iso` without mounting it (`Copy game from ISO.command` in the macOS zip) |
-| `tools/package-macos.sh` | Builds the macOS release zip |
+| `tools/package-macos.sh`, `tools/package-generic.sh` | Build the downloads for macOS, Linux and Windows |
+| `tools/privacy-check.sh`, `.githooks/` | Stop personal details from being committed |
 | `tools/cap-log.pl`, `tools/log-summary.sh` | Log capping and summaries for debugging (`log-summary.sh` needs zsh) |
 | `docs/` | Patch list, investigation log, diagnostics |
 | `CHANGELOG.md` | Release history |
@@ -200,14 +204,17 @@ Open an [issue](https://github.com/Sighalong/BuffasBilverkstad/issues) and inclu
 - the release or commit you used
 - what you did just before the problem
 
-A log helps a lot. `./run.sh /path/to/game 2>&1 | tee run.log` captures the `MDIAG` event lines. Logs never contain
-game data. They may contain the folder paths on your computer, so check them before posting.
+A log helps a lot: `./run.sh /path/to/game --log` writes one to `build/run.log`. On Windows, run
+`set MULLE_DIAG=1` in a Command Prompt and start the program from there. Logs never contain game data. They may contain the folder paths on your computer, so check them before posting.
 
 ## Acknowledgements
 
-- The [ScummVM](https://www.scummvm.org) team, for the Director engine this builds on.
+- The [ScummVM](https://www.scummvm.org) team, for the Director engine this builds on. Patch 096 uses a fix from their
+  development version.
 - dankar89's [mellemuck](https://github.com/dankar89/mellemuck) notes, which pointed to three of the bugs fixed
   here (patches 085, 086 and 091). The fixes are our own code.
+- The [TypeScript rebuild](https://github.com/Bambi-pa-hal-is/mulle-meck-bilar-typescript) of the game, whose notes on
+  each place were used to check the outcomes. No code was taken from it.
 
 ## License
 

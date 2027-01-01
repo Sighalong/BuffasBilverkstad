@@ -1,5 +1,5 @@
 From 694e666ad5c8b3f1142c4e7030d9d965fd6ffaba Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 19:55:55 +0200
 Subject: [PATCH] diag: log Figge/mission progression flags; quiet no-cast
  getShape and behavior defaults

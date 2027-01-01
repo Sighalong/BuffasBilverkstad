@@ -1,5 +1,5 @@
 From b08ebd91e5aa9d9020c7d8c7371ae6b3dfbb213b Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 10:18:12 +0200
 Subject: [PATCH] director: in D6 a looping sound stays busy while it plays
 

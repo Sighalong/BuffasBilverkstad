@@ -1,5 +1,5 @@
 From ba1dff79caa021e48daee7cb415a27c79f420737 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 08:41:52 +0200
 Subject: [PATCH] director: hold a D6 movie change while a just-started Lingo
  sound plays (max 2.5 s)

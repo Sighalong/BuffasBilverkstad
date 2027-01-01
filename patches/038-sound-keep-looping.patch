@@ -1,7 +1,7 @@
 From 9454a751743c1ef311f9a14be7be5b2ec56e375e Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:59:54 +0200
-Subject: [PATCH] 0035 sound member keeps its loop flag across unload/reload
+Subject: [PATCH] sound member keeps its loop flag across unload/reload
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---

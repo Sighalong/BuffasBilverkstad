@@ -1,7 +1,7 @@
 From 5497a51f602950d0b389dc8c1b1b853a4f5e5a6a Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:58:33 +0200
-Subject: [PATCH] 0034 PrintOMatic: append*/setText/setMargins take a variable
+Subject: [PATCH] PrintOMatic: append*/setText/setMargins take a variable
  arglist (08 diploma print)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

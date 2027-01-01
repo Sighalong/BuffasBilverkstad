@@ -1,8 +1,8 @@
 From eaf2085c30d0a67cbdb624a85019eb3f670b8862 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:54:49 +0200
-Subject: [PATCH] 0014 no auto-select-all for editable text fields without a
- Lingo selection (dev B)
+Subject: [PATCH] no auto-select-all for editable text fields without a
+ Lingo selection
 
 ---
  engines/director/castmember/text.cpp | 5 +++++

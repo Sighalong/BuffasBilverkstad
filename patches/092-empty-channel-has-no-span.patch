@@ -1,5 +1,5 @@
 From 9b19aa1173127d46e83d86918e4548ccbc7a4cd2 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 14:24:30 +0200
 Subject: [PATCH] director: an empty D6 channel has no span; a channel going
  empty ends Lingo changes

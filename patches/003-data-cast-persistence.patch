@@ -1,7 +1,7 @@
 From 739e17b0bf51ecef0c0c5182a7e9b4ca786b4c55 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:32:09 +0200
-Subject: [PATCH] 0003 data cast persistence
+Subject: [PATCH] data cast persistence
 
 ---
  engines/director/cast.cpp                 | 122 ++++++++++++++++++++++

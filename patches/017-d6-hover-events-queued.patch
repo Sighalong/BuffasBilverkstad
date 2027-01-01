@@ -1,7 +1,7 @@
 From 7effa8a51496757c935307088369ea348fd33da1 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:09:48 +0200
-Subject: [PATCH] 0017 D6 mouseEnter/Leave from mouse moves go through the
+Subject: [PATCH] D6 mouseEnter/Leave from mouse moves go through the
  input queue (no nested Lingo); log D6 wait tempos
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

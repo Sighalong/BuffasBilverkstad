@@ -1,5 +1,5 @@
 From 95d203f5cdcdca27cde5d4c324bfc940608b1606 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 13:57:06 +0200
 Subject: [PATCH] director: the Mulle data save loads each member before
  writing it

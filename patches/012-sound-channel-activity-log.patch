@@ -1,7 +1,7 @@
 From 849ac279a0f49b47d0cf864862c0f6e882050b26 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:50:24 +0200
-Subject: [PATCH] 0012 sound channel activity log (dev B)
+Subject: [PATCH] sound channel activity log
 
 ---
  engines/director/sound.cpp | 3 +++

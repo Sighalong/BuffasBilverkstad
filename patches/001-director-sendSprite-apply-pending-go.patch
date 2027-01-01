@@ -1,7 +1,7 @@
 From af9f15a08eea235534634c6050d0e1eb60c29cbf Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:32:09 +0200
-Subject: [PATCH] 0001 lead fixes 1-16
+Subject: [PATCH] lead fixes 1-16
 
 ---
  engines/director/cast.cpp                 |  6 +-

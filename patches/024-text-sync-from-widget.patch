@@ -1,7 +1,7 @@
 From 46c35d9ce8844d118f0d97c1b97b34cd495cb54e Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:37:36 +0200
-Subject: [PATCH] 0022 the text of an editable member picks up what was just
+Subject: [PATCH] the text of an editable member picks up what was just
  typed (car name field in 06.DXR lost every key)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

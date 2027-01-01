@@ -1,7 +1,7 @@
 From a5101f9e98c62a7991734b83706b3bed4828dbef Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:35:04 +0200
-Subject: [PATCH] 0004 cuePassed args
+Subject: [PATCH] cuePassed args
 
 ---
  engines/director/lingo/lingo-events.cpp | 30 ++++++++++++++++++++++++-

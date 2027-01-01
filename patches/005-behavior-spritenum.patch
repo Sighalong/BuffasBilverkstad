@@ -1,7 +1,7 @@
 From 2f3367c9f92c17a74436a1e8939ba090e1cca830 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:37:29 +0200
-Subject: [PATCH] 0005 behavior spriteNum
+Subject: [PATCH] behavior spriteNum
 
 ---
  engines/director/lingo/lingo-events.cpp | 3 +++

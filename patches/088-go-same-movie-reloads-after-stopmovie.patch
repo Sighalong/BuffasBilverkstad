@@ -1,5 +1,5 @@
 From ccb9c2d76f48ae0a6bd05da5f8f0b8ea7315ea72 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 13:56:47 +0200
 Subject: [PATCH] director: a go to the playing movie loads it afresh once
  stopMovie ran

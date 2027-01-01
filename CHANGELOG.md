@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.0-rc1 (2027-01-01)
+
+Downloads for every platform, older Macs, and a photo album that works. 96 patches against ScummVM 2026.4.0.
+
+- **Photo album:** loading a saved car works. Before, the page for loading ran in save mode, and loading ended in an error box (095, 096).
+- **Photo album:** exporting or importing a second time no longer stops the game (093).
+- **macOS 11 and newer.** Earlier downloads only opened on the newest macOS (issue #1).
+- **New downloads:** Intel Mac, Windows and Linux. They are start-tested, but the game hasn't been played on them yet.
+- All places you can drive to (82-94) have been run automatically with each of their outcomes, with no errors.
+- The log is quiet by default. `./run.sh <game> --log` or `MULLE_DIAG=1` turns it on (094).
+- Docs: shorter install guide, a cleaned-up patch list, and a rewritten docs/INVESTIGATION.md.
+
 ## v0.1.2 (2026-10-18)
 
 Same engine as v0.1.1 (patches 001-092); install fix only.

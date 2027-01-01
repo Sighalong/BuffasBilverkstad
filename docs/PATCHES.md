@@ -1,49 +1,49 @@
 # Patch reference
 
-All patches apply in numeric order to ScummVM 2026.4.0 (`build.sh` does this). Paths are under `engines/director/` unless shown in full. "Diagnostic" patches only add logging or opt-in test aids (see DIAG-FLAGS.md). Old 4-digit numbers used in INVESTIGATION.md are mapped in PATCH-NUMBERS.md.
+All patches apply in numeric order to ScummVM 2026.4.0 (`build.sh` does this). Paths are under `engines/director/` unless shown in full. "Diagnostic" patches only add logging or opt-in test aids (see DIAG-FLAGS.md).
 
 | # | Patch | Type | What it does | Files |
 |---|---|---|---|---|
 | 001 | director-sendSprite-apply-pending-go | fix | sendSprite applies a pending go, plus 15 early Director 6 fixes (see INVESTIGATION.md) | cast.cpp, lingo/lingo-builtins.cpp, lingo/lingo-builtins.h, lingo/lingo-bytecode.cpp, lingo/lingo-code.cpp, lingo/lingo-events.cpp, lingo/lingo-funcs.cpp, lingo/lingo-the.cpp, lingo/lingo.cpp, score.cpp, score.h, sprite.cpp |
-| 002 | keypoll-bgAllKeys | fix | keypoll | events.cpp, lingo/xtras/k/keypoll.cpp, lingo/xtras/k/keypoll.h |
-| 003 | data-cast-persistence | fix | data cast persistence | cast.cpp, cast.h, lingo/lingo-builtins.cpp |
-| 004 | cuepassed-args | fix | cuePassed args | lingo/lingo-events.cpp, movie.h, sound.cpp |
-| 005 | behavior-spritenum | fix | behavior spriteNum | lingo/lingo-events.cpp |
-| 006 | charpostoloc-fileio-createfile | fix | charPosToLoc and FileIO createFile (dev B) | castmember/text.cpp, castmember/text.h, lingo/lingo-builtins.cpp, lingo/xlibs/f/fileio.cpp |
-| 007 | sound-load-diagnostics | fix | sound load diagnostics (dev B) | castmember/sound.cpp, sound.cpp |
-| 008 | text-bgcolor-palette | fix | text member bg colour from palette at draw time (dev B) | castmember/text.cpp, castmember/text.h |
+| 002 | keypoll-bgAllKeys | fix | the KeyPoll Xtra reports the keys held down (driving with the arrow keys) | events.cpp, lingo/xtras/k/keypoll.cpp, lingo/xtras/k/keypoll.h |
+| 003 | data-cast-persistence | fix | the `data` cast (players and cars) is saved and loaded again | cast.cpp, cast.h, lingo/lingo-builtins.cpp |
+| 004 | cuepassed-args | fix | cuePassed is sent, with its arguments | lingo/lingo-events.cpp, movie.h, sound.cpp |
+| 005 | behavior-spritenum | fix | each behavior knows its own sprite number | lingo/lingo-events.cpp |
+| 006 | charpostoloc-fileio-createfile | fix | charPosToLoc and FileIO createFile | castmember/text.cpp, castmember/text.h, lingo/lingo-builtins.cpp, lingo/xlibs/f/fileio.cpp |
+| 007 | sound-load-diagnostics | diagnostic | sound load diagnostics | castmember/sound.cpp, sound.cpp |
+| 008 | text-bgcolor-palette | fix | text member bg colour from palette at draw time | castmember/text.cpp, castmember/text.h |
 | 009 | bitmap-rect-regpoint | fix | bitmap member rect and regPoint in D5+ coordinates | castmember/bitmap.cpp |
-| 010 | moa-sound-diagnostics | fix | Moa sound play diagnostics (dev B) | sound.cpp |
+| 010 | moa-sound-diagnostics | diagnostic | Moa sound play diagnostics | sound.cpp |
 | 011 | new-span-behaviors | fix | reload behaviors for identical-looking new sprite spans | lingo/lingo-events.cpp |
-| 012 | sound-channel-activity-log | fix | sound channel activity log (dev B) | sound.cpp |
+| 012 | sound-channel-activity-log | diagnostic | sound channel activity log | sound.cpp |
 | 013 | mouseupoutside-on-release | fix | mouseUpOutSide on release outside clicked sprite | events.cpp |
-| 014 | text-no-autoselect | fix | no auto-select-all for editable text fields without a Lingo selection (dev B) | castmember/text.cpp |
+| 014 | text-no-autoselect | fix | no auto-select-all for editable text fields without a Lingo selection | castmember/text.cpp |
 | 015 | behavior-handler-empty-result | fix | callBehaviorHandler: no pop when handler left no result | lingo/lingo-builtins.cpp |
 | 016 | garygadget1-saved-cars-numToChar0 | fix | garygadget1 saved cars listed via quirks cache; numToChar(0) returns empty string | game-quirks.cpp, lingo/lingo-builtins.cpp |
 | 017 | d6-hover-events-queued | fix | D6 mouseEnter/Leave from mouse moves go through the input queue (no nested Lingo); log D6 wait tempos | events.cpp, score.cpp |
 | 018 | movie-script-order-mouseupscript | fix | D6: lowest-numbered movie script wins for events/handlers; mouseUpScript still runs on release outside the clicked sprite | events.cpp, lingo/lingo-bytecode.cpp, lingo/lingo-events.cpp, movie.h |
-| 019 | textheight-line-height | fix | textHeight returns full line height (font height + leading), fixes name list always picking last line | castmember/text.cpp |
+| 019 | textheight-line-height | fix | textHeight returns full line height (font height + leading), so a click in the name list picks the right name | castmember/text.cpp |
 | 020 | duplicate-point-rect | fix | duplicate() and Datum::clone handle POINT/RECT (driving crash in 05.DXR) | lingo/lingo-builtins.cpp, lingo/lingo.cpp |
 | 021 | sound-member-size | fix | the size of a sndH/sndS sound member is its sample data size (intro speech was cut after 1.6 s) | castmember/sound.cpp |
-| 022 | diag-mullediag-warnings-sound-play-stop-curso | diagnostic | MULLEDIAG warnings (sound play/stop, cursor(), D6 tempos, LBSTART frames) - temporary, not a fix | lingo/lingo-funcs.cpp, score.cpp, sound.cpp |
+| 022 | diag-mullediag-warnings-sound-play-stop-curso | diagnostic | MULLEDIAG warnings (sound play/stop, cursor(), D6 tempos, LBSTART frames) | lingo/lingo-funcs.cpp, score.cpp, sound.cpp |
 | 023 | fileio-mode0-read | fix | FileIO openFile mode 0 opens for reading (car load) | lingo/xlibs/f/fileio.cpp |
 | 024 | text-sync-from-widget | fix | the text of an editable member picks up what was just typed (car name field in 06.DXR lost every key) | castmember/text.cpp |
-| 025 | diag-mullediag-for-the-05-map-sprite-and-30b | diagnostic | MULLEDIAG for the 05 map sprite and 30b* map bitmaps - temporary | castmember/bitmap.cpp, lingo/lingo-the.cpp |
+| 025 | diag-mullediag-for-the-05-map-sprite-and-30b | diagnostic | MULLEDIAG for the 05 map sprite and 30b* map bitmaps | castmember/bitmap.cpp, lingo/lingo-the.cpp |
 | 026 | mdiag-diagnostics | diagnostic | MDIAG: one level-gated diagnostics facility (movie, go, calls, errors, windows, fileio, save, sound, input, load failures) | cast.cpp, castmember/bitmap.cpp, castmember/movie.cpp, director.cpp, director.h, lingo/lingo-builtins.cpp, lingo/lingo-code.cpp, lingo/lingo-events.cpp, lingo/lingo-funcs.cpp, lingo/lingo-object.cpp, lingo/lingo.cpp, lingo/xlibs/f/fileio.cpp, module.mk, mullediag.cpp, mullediag.h, score.cpp, sound.cpp, window.cpp |
 | 027 | shape-to-bitmap-dims | fix | setting a member on a stretched shape sprite takes the new member's size (white full-screen shape over the driving map in 05.DXR) | channel.cpp |
 | 028 | ignore-release-without-press | fix | ignore a mouse release with no press in the game window | events.cpp |
-| 029 | diag-mulle-shots-stage-bmp-dumps-05-covering | diagnostic | MULLE_SHOTS stage BMP dumps, 05 covering-sprite log - temporary | lingo/lingo-the.cpp |
+| 029 | diag-mulle-shots-stage-bmp-dumps-05-covering | diagnostic | MULLE_SHOTS stage BMP dumps, 05 covering-sprite log | lingo/lingo-the.cpp |
 | 030 | mdiag-fold-temp-diag | diagnostic | fold temporary 05 diag lines into MDIAG sprite/shot areas | lingo/lingo-the.cpp, score.cpp |
 | 031 | stxt-keep-nul-bytes | fix | STXT text is read as exactly strLen bytes, keeping NUL bytes (driving topology maps were cut at the first NUL) | stxt.cpp |
 | 032 | utf8-keep-nul | fix | UTF-8 encoding keeps U+0000; NUL-append warning silenced (common/, outside the git tree) | common/str-base.cpp, common/str-enc.cpp |
-| 033 | diag-mullediag-topology-size-blocked-count-te | diagnostic | MULLEDIAG topology size/blocked count - temporary | castmember/text.cpp |
+| 033 | diag-mullediag-topology-size-blocked-count-te | diagnostic | MULLEDIAG topology size/blocked count | castmember/text.cpp |
 | 034 | text-scrolltop | fix | scrollTop of text member scrolls the widget (reapplied when the widget is rebuilt) | castmember/text.cpp, castmember/text.h |
 | 035 | selstart-cast-editable | fix | selStart/selEnd also reach widgets of members made editable via the cast (06 car name) | channel.cpp |
 | 036 | printomatic-arity | fix | PrintOMatic: append*/setText/setMargins take a variable arglist (08 diploma print) | lingo/xlibs/p/printomatic.cpp |
-| 037 | diag-mulle-autokey-keypoll-held-key-and-mulle | diagnostic | MULLE_AUTOKEY (KeyPoll held key) and MULLE_TOPOLOG (topology char reads) test aids - temporary | lingo/lingo-code.cpp, lingo/xtras/k/keypoll.cpp |
+| 037 | diag-mulle-autokey-keypoll-held-key-and-mulle | diagnostic | MULLE_AUTOKEY (KeyPoll held key) and MULLE_TOPOLOG (topology char reads) test aids | lingo/lingo-code.cpp, lingo/xtras/k/keypoll.cpp |
 | 038 | sound-keep-looping | fix | sound member keeps its loop flag across unload/reload | castmember/sound.cpp |
 | 039 | window-filename-reload | fix | setting the fileName of a window reloads the movie even when it is already loaded (MIAW reopen) | window.cpp, window.h |
-| 040 | mulle-clicks-replay | fix | MULLE_CLICKS scripted input replay in DirectorEngine::pollEvent (diagnostics) | events.cpp |
+| 040 | mulle-clicks-replay | diagnostic | MULLE_CLICKS scripted input replay in DirectorEngine::pollEvent (diagnostics) | events.cpp |
 | 041 | text-member-rect | fix | text member: set the rect of member updates its initial rect (08 diploma) | castmember/text.cpp |
 | 042 | mdiag-save-load | diagnostic | MDIAG save: line when the data cast is restored from mulle-data.sav | cast.cpp |
 | 043 | listp-point-rect | fix | listP is true for points and rects in D5+ (driving map borders and collision checks) | lingo/lingo-builtins.cpp |
@@ -52,12 +52,12 @@ All patches apply in numeric order to ScummVM 2026.4.0 (`build.sh` does this). P
 | 046 | diag-log-which-cursor-rendercursor-applies | diagnostic | log which cursor renderCursor applies | score.cpp |
 | 047 | quiet-log-noise | fix | quiet routine Lingo log noise (go-self, no return value, unset globals) | lingo/lingo-code.cpp, lingo/lingo-funcs.cpp, lingo/lingo.cpp |
 | 048 | keep-pending-jump | fix | don't let go-to-current-frame cancel a pending jump | lingo/lingo-funcs.cpp |
-| 049 | mdiag-progression | diagnostic | MDIAG prog lines for Mulle progression handlers (dev-c) | lingo/lingo-code.cpp |
+| 049 | mdiag-progression | diagnostic | MDIAG prog lines for Mulle progression handlers | lingo/lingo-code.cpp |
 | 050 | save-on-window-close | fix | run Mulle Meck's save handler when the window is closed; MULLE_QUITAFTER test hook | director.cpp |
 | 051 | behavior-default-props | fix | give behavior properties their getPropertyDescriptionList defaults | lingo/lingo-events.cpp |
 | 052 | mdiag-behavior-defaults | diagnostic | log getPropertyDescriptionList defaults per behavior | lingo/lingo-events.cpp |
 | 053 | getaprop-void | fix | getaProp on a non-list returns VOID instead of halting | lingo/lingo-builtins.cpp |
-| 054 | mactext-latin1-keys | fix | --- a/graphics/macgui/mactext.h | graphics/macgui/mactext.cpp, graphics/macgui/mactext.h |
+| 054 | mactext-latin1-keys | fix | text fields accept Latin-1 letters, so Å, Ä and Ö can be typed | graphics/macgui/mactext.cpp, graphics/macgui/mactext.h |
 | 055 | editable-live-widget | fix | apply editable/editableText to a text field already on screen | castmember/text.cpp, castmember/text.h, lingo/lingo-the.cpp |
 | 056 | builtin-noreturn-void | fix | builtin without a return value gives VOID instead of halting | lingo/lingo-code.cpp |
 | 057 | mdiag-progression-flags | diagnostic | log Figge/mission progression flags; quiet no-cast getShape and behavior defaults | lingo/lingo-events.cpp, lingo/lingo-object.cpp, sprite.cpp |
@@ -78,7 +78,7 @@ All patches apply in numeric order to ScummVM 2026.4.0 (`build.sh` does this). P
 | 072 | mdiag-tempo-slow-frame | diagnostic | log D6 tempo changes and frames slower than 100 ms by stage | score.cpp |
 | 073 | movie-change-hold-fresh-sound | fix | hold a D6 movie change while a just-started Lingo sound plays (max 2.5 s) | sound.cpp, sound.h, window.cpp, window.h |
 | 074 | skip-noop-palette-fade | fix | skip a D6 palette fade whose colors are already on screen | score.cpp |
-| 075 | fix-enterframe-diag-else | fix | fix 0066 diag that sent D6 enterFrame twice (dangling else) | score.cpp |
+| 075 | fix-enterframe-diag-else | fix | a diagnostic line from 072 sent D6 enterFrame twice (dangling else) | score.cpp |
 | 076 | text-forecolor-run-color | fix | text foreColor also sets the run color used when text is set later | castmember/text.cpp |
 | 077 | mdiag-error-me-props | diagnostic | dump the receiver's properties on an uncaught Lingo error | lingo/lingo.cpp |
 | 078 | d6-finished-puppet-releases-channel | fix | D6 finished puppet sound hands its channel back to the score | score.cpp, sound.cpp, sound.h |
@@ -96,5 +96,9 @@ All patches apply in numeric order to ScummVM 2026.4.0 (`build.sh` does this). P
 | 090 | span-end-clears-all-lingo-changes | fix | the end of a D6 sprite span ends every Lingo change to it | lingo/lingo-events.cpp, score.cpp, sprite.cpp, sprite.h |
 | 091 | erase-offstage-member-now | fix | erase removes a member no sprite shows at once | lingo/lingo-builtins.cpp |
 | 092 | empty-channel-has-no-span | fix | an empty D6 channel has no span; a channel going empty ends Lingo changes | score.cpp |
+| 093 | closed-window-no-stopmovie | fix | a closed window does not run stopMovie when it opens again (the album's second export or import stopped the game) | window.cpp |
+| 094 | quiet-diagnostics | diagnostic | diagnostics are off unless asked for (MULLE_DIAG, mdiag or a MULLE_* test aid) | castmember/text.cpp, lingo/lingo.cpp, mullediag.cpp, mullediag.h |
+| 095 | preparemovie-start-frame | fix | in prepareMovie the frame and the frameLabel are those the movie starts at (the album's load page ran in save mode) | lingo/lingo-the.cpp, score.h |
+| 096 | deleteprop-result | fix | deleteProp tells in the result whether it removed anything (loading a car stopped at "Part not found"); as in ScummVM master | lingo/lingo-builtins.cpp, lingo/lingo-code.cpp |
 
 `patches/sdl/0001-cocoa-hide-cursor.patch` (macOS only): keeps the system cursor hidden in SDL2 2.30.12 when the game draws its own.

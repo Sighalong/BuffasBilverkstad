@@ -1,5 +1,5 @@
 From d6651caaeaf9eb38f475c55cd0843126cfc1d945 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 09:35:58 +0200
 Subject: [PATCH] director: a text member set on a 0x0 placeholder sprite takes
  its own size

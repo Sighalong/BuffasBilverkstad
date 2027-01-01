@@ -1,7 +1,7 @@
 From fab92730b77dc7d64083e351ab66b08af477c13a Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:00:28 +0200
-Subject: [PATCH] 0036 setting the fileName of a window reloads the movie even
+Subject: [PATCH] setting the fileName of a window reloads the movie even
  when it is already loaded (MIAW reopen)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

@@ -1,7 +1,7 @@
 From 01b13cd37e0a428ba1ff3bef3a2cfa0c3a33fc94 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:08:50 +0200
-Subject: [PATCH] 0028 listP is true for points and rects in D5+ (driving map
+Subject: [PATCH] listP is true for points and rects in D5+ (driving map
  borders and collision checks)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

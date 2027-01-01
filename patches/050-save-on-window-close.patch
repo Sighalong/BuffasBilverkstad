@@ -1,5 +1,5 @@
 From cd5e894d196f81118258afed1edf6f2b0b227b2a Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:50:52 +0200
 Subject: [PATCH] director: run Mulle Meck's save handler when the window is
  closed; MULLE_QUITAFTER test hook

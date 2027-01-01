@@ -1,5 +1,5 @@
 From 929624b15f8acfdcbab3cd47fd8be35f160385b0 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:59:11 +0200
 Subject: [PATCH] diag: MULLE_AUTOKEY (KeyPoll held key) and MULLE_TOPOLOG
  (topology char reads) test aids - temporary

@@ -1,5 +1,5 @@
 From d13b18fde0b2a0f230c333f0f14fabba8deec944 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 20:24:14 +0200
 Subject: [PATCH] director: D6 typing goes to the first editable field when
  none has focus

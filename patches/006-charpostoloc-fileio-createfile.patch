@@ -1,7 +1,7 @@
 From 47471269cbc8e4003474253799ec4bf8bab7ed82 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:37:29 +0200
-Subject: [PATCH] 0006 charPosToLoc and FileIO createFile (dev B)
+Subject: [PATCH] charPosToLoc and FileIO createFile
 
 ---
  engines/director/castmember/text.cpp      | 24 ++++++++++++++++++++

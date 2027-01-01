@@ -1,5 +1,5 @@
 From 2bae691f24aca9bcf9cd3b46bd3e9c12e5074d2a Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 20:38:05 +0200
 Subject: [PATCH] director: resolve D6 score sprites with castLib -1 in the
  movie cast, then shared

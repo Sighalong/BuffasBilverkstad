@@ -1,5 +1,5 @@
 From a6917277fb1e8c3ca40335fe42aa7735811279dd Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 09:02:16 +0200
 Subject: [PATCH] diag: dump the receiver's properties on an uncaught Lingo
  error

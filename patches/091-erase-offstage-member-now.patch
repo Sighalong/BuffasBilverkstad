@@ -1,13 +1,12 @@
 From 1c7f7d85497c1b05ab1d33b46f934ebf68e11af9 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sun, 18 Oct 2026 14:18:19 +0200
 Subject: [PATCH] director: erase removes a member no sprite shows at once
 
 ScummVM erased a member only when a sprite showing it was redrawn, so a
 member never on stage stayed, and its name still found it. Mulle Meck's
 deleted player came back with the old progress when a player of the same
-name was made. Found via Dev C's audit (idea from dankar89's mellemuck
-notes, fix 94); our own fix.
+name was made. Found via dankar89's mellemuck notes (fix 94); our own fix.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---

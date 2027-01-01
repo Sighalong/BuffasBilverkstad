@@ -1,7 +1,7 @@
 From 583293dd197097a039fc4f74d4e16e812cd25a31 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 14:45:29 +0200
-Subject: [PATCH] 0030 MDIAG: one level-gated diagnostics facility (movie, go,
+Subject: [PATCH] MDIAG: one level-gated diagnostics facility (movie, go,
  calls, errors, windows, fileio, save, sound, input, load failures)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>

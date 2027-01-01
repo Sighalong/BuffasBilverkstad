@@ -1,5 +1,5 @@
 From c04107c687653040ef909ac5a50a8f468bc53d04 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 15:24:02 +0200
 Subject: [PATCH] director: quiet routine Lingo log noise (go-self, no return
  value, unset globals)

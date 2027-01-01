@@ -1,7 +1,7 @@
 From bf6c351525a8746068566c9dfcb95cf350adf9c7 Mon Sep 17 00:00:00 2001
-From: Sighalong <noreply@example.invalid>
+From: Sighalong <194371259+Sighalong@users.noreply.github.com>
 Date: Sat, 17 Oct 2026 13:42:13 +0200
-Subject: [PATCH] 0009 bitmap member rect and regPoint in D5+ coordinates
+Subject: [PATCH] bitmap member rect and regPoint in D5+ coordinates
 
 ---
  engines/director/castmember/bitmap.cpp | 23 +++++++++++++++++++++--
