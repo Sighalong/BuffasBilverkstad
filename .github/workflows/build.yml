@@ -1,0 +1,107 @@
+# Builds the downloads. Run by hand it only makes the packages (as artifacts); on a tag vX.Y.Z it also puts them
+# in a draft release. No game data is used here, so the packages are start-tested only (--version).
+name: Build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VER: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Hide Homebrew, so the app can't link to it
+        run: |
+          for d in /opt/homebrew /usr/local/include /usr/local/lib /usr/local/opt /usr/local/Cellar; do
+            [[ ! -e $d ]] || sudo mv "$d" "$d.off"
+          done
+      - run: ./build.sh > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: No calls to newer macOS than promised
+        run: if grep -E 'unguarded-availability|was built for newer' build.log; then exit 1; fi
+      - run: tools/package-macos.sh "$VER"
+      - name: Start test
+        run: |
+          mkdir t && ditto -x -k build/pkg/*.zip t
+          "$(echo t/*/Buffas\ Bilverkstad.app/Contents/MacOS/scummvm)" --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.os }}
+          path: build/pkg/BuffasBilverkstad-*.zip*
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04 # old enough for the package to run on most systems
+    timeout-minutes: 60
+    steps:
+      - run: apt-get update && apt-get install -y build-essential libsdl2-dev curl patch file perl
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: ./build.sh > build.log 2>&1 || { tail -50 build.log; exit 1; }
+        shell: bash
+      - run: tools/package-generic.sh "$VER"
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: build/pkg/BuffasBilverkstad-*.tar.gz*
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            base-devel curl zip
+            mingw-w64-x86_64-toolchain mingw-w64-x86_64-SDL2
+      - name: Keep line endings as they are
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: ./build.sh > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - run: tools/package-generic.sh "$VER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: build/pkg/BuffasBilverkstad-*.zip*
+          if-no-files-found: error
+
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: [macos, linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: pkg
+          merge-multiple: true
+      - name: Check the sums and make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd pkg && ls -la && sha256sum -c ./*.sha256)
+          awk -v v="$VER" '/^## /{p=(index($2, v)==1)} p' CHANGELOG.md > notes.md
+          pre=(); [[ $VER == *-* ]] && pre=(--prerelease)
+          gh release create "$VER" pkg/* --draft --verify-tag --title "Buffas Bilverkstad $VER" --notes-file notes.md "${pre[@]}"
