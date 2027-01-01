@@ -146,7 +146,7 @@ The game can be played from start to end: name screen, intro, garage, junkyard, 
 visit, the car show, the photo album, and the credits. 96 patches against ScummVM 2026.4.0 make that possible, plus
 one SDL2 fix on macOS.
 
-Every place has been run automatically with each of its outcomes, and none gave an error. Not all of them have been
+Every place has been run automatically, though not with every outcome, and none gave an error. Not all of them have been
 played by hand.
 
 Known issues:
