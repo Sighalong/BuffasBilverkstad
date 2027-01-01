@@ -67,6 +67,9 @@ if [[ $OS == Darwin ]]; then
 	fi
 	export PATH=$B/deps/bin:$PATH
 	CONF+=(--with-sdl-prefix="$B/deps")
+elif [[ $OS == Linux ]]; then
+	# MIDI drivers the game doesn't use; their libraries are missing on many systems
+	CONF+=(--disable-alsa --disable-sndio)
 fi
 
 cd scummvm-$SVM_VER

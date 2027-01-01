@@ -40,9 +40,13 @@ else
 	cp "$ROOT/tools/linux-start.sh" "$D/buffas-bilverkstad"
 	cp "$ROOT/tools/copy-game-from-iso.sh" "$D/"
 	chmod 755 "$D/buffas-bilverkstad" "$D/copy-game-from-iso.sh" "$D/data/scummvm"
-	echo "Libraries it needs:"
-	ldd "$D/data/scummvm" | awk '{print "  " $1}'
-	"$D/buffas-bilverkstad" --version
+	LIBS=$(readelf -d "$D/data/scummvm" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p')
+	echo "Libraries it needs:" $LIBS
+	if grep -vE '^(libSDL2-2\.0|libz|libstdc\+\+|libm|libc|libgcc_s|libpthread|libdl|ld-linux.*)\.so' <<<"$LIBS"; then
+		echo "the program needs a library (above) that many systems don't have" >&2
+		exit 1
+	fi
+	SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy "$D/buffas-bilverkstad" --version # no screen needed
 fi
 rm -rf "$SVM/dist-generic"
 cp "$ROOT"/{LICENSE,README.md,INSTALL.md,CHANGELOG.md} "$D/"
