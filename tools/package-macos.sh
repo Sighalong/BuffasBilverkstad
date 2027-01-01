@@ -48,7 +48,9 @@ chmod 755 "$D/Copy game from ISO.command"
 "$ROOT/tools/source-note.sh" "$VER" > "$D/SOURCE.txt"
 
 # Nothing personal or local may ship
-if grep -rlaE "/User[s]/|/hom[e]/|$(id -un)" "$D"; then
+ME=$(id -un)
+[[ -z ${GITHUB_ACTIONS:-} ]] || ME=NO-NAME # the user there is "runner" or "root", ordinary words
+if grep -rlaE "/User[s]/|/hom[e]/|$ME" "$D"; then
 	echo "local path or user name found in the package (above); not zipping" >&2
 	exit 1
 fi

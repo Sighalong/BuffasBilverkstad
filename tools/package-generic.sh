@@ -33,7 +33,13 @@ if [[ $OS == Windows ]]; then
 	mv "$G/$EXE" "$D/Buffas Bilverkstad/Buffas Bilverkstad.exe"
 	ldd "$D/Buffas Bilverkstad/Buffas Bilverkstad.exe" | awk '$3 ~ /^\/mingw64\//{print $3}' | sort -u |
 		while read -r dll; do cp "$dll" "$D/Buffas Bilverkstad/"; done
-	(cd "$D/Buffas Bilverkstad" && env -i PATH=/c/Windows/System32:/c/Windows SYSTEMROOT="${SYSTEMROOT:-C:\\Windows}" ./Buffas\ Bilverkstad.exe --version)
+	# Without MSYS2 on the PATH, as on a player's computer. A missing DLL or an error may open a window and wait.
+	(cd "$D/Buffas Bilverkstad" && PATH=/c/Windows/System32:/c/Windows SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+		/usr/bin/timeout -k 5 60 ./Buffas\ Bilverkstad.exe --version < /dev/null) || {
+		echo "the packaged program didn't start; it has these DLLs, and needs these:" >&2
+		(cd "$D/Buffas Bilverkstad" && ls ./*.dll && objdump -p ./*.exe ./*.dll | sed -n 's/.*DLL Name: //p' | sort -fu) >&2
+		exit 1
+	}
 else
 	mv "$G/data" "$D/data"
 	mv "$G/$EXE" "$D/data/scummvm"
@@ -52,7 +58,9 @@ rm -rf "$SVM/dist-generic"
 cp "$ROOT"/{LICENSE,README.md,INSTALL.md,CHANGELOG.md} "$D/"
 "$ROOT/tools/source-note.sh" "$VER" > "$D/SOURCE.txt"
 
-if grep -rlaE "/User[s]/|/hom[e]/[a-z]|$(id -un | sed 's/^root$/NO-SUCH-NAME/')" "$D" | grep -v 'scummvm-doc'; then
+ME=$(id -un)
+[[ -z ${GITHUB_ACTIONS:-} ]] || ME=NO-NAME # the user there is "runner" or "root", ordinary words
+if grep -rlaE "/User[s]/|/hom[e]/[a-z]|$ME" "$D" | grep -v 'scummvm-doc'; then
 	echo "local path or user name found in the package (above); not packing" >&2
 	exit 1
 fi
