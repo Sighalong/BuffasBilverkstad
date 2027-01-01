@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Package the macOS build as "Buffas Bilverkstad.app" in a zip (run ./build.sh first).
-#   tools/package-macos.sh v0.1.0   ->  build/pkg/BuffasBilverkstad-v0.1.0-macOS-<arch>.zip (+ .sha256)
+#   tools/package-macos.sh v1.0.0   ->  build/pkg/BuffasBilverkstad-v1.0.0-macOS-<arch>.zip (+ .sha256)
 # Checks that no local path or user name ended up in the package.
 set -euo pipefail
 
-VER=${1:?usage: tools/package-macos.sh <version tag, e.g. v0.1.0>}
+VER=${1:?usage: tools/package-macos.sh <version tag, e.g. v1.0.0>}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SVM=$ROOT/build/scummvm-2026.4.0
 [[ -x $SVM/scummvm ]] || { echo "build first: ./build.sh" >&2; exit 1; }

@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0-rc1 (2027-01-01)
+## v1.0.0 (2027-01-01)
 
 Downloads for every platform, older Macs, and a photo album that works. 96 patches against ScummVM 2026.4.0.
 
@@ -8,6 +8,7 @@ Downloads for every platform, older Macs, and a photo album that works. 96 patch
 - **Photo album:** exporting or importing a second time no longer stops the game (093).
 - **macOS 11 and newer.** Earlier downloads only opened on the newest macOS (issue #1).
 - **New downloads:** Intel Mac, Windows and Linux. They are start-tested, but the game hasn't been played on them yet.
+- This version has been tested automatically, not played by hand. Earlier versions were played on Apple Silicon.
 - All places you can drive to (82-94) have been run automatically, 17 runs in all, with no errors. Not every outcome was tried.
 - The log is quiet by default. `./run.sh <game> --log` or `MULLE_DIAG=1` turns it on (094).
 - Docs: shorter install guide, a cleaned-up patch list, and a rewritten docs/INVESTIGATION.md.

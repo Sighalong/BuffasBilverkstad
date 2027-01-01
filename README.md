@@ -48,13 +48,13 @@ The programs aren't signed by Apple or Microsoft, so the first start needs an ex
 
 | | Download | Tested |
 |---|---|---|
-| **macOS 11 or newer**, Apple Silicon | `…-macOS-arm64.zip` | played |
+| **macOS 11 or newer**, Apple Silicon | `…-macOS-arm64.zip` | earlier versions played by hand, this one automatically |
 | **macOS 11 or newer**, Intel | `…-macOS-x86_64.zip` | start-tested only |
 | **Windows 10 or newer**, 64-bit | `…-Windows-x86_64.zip` | start-tested only |
 | **Linux**, 64-bit, 2022 or newer, with SDL2 | `…-Linux-x86_64.tar.gz` | start-tested only |
 
-"Start-tested" means that the program starts on a clean machine. The game itself has been played on Apple Silicon
-only, with the same engine code. Tell us how it goes on yours!
+"Start-tested" means that the program starts on a clean machine. The game itself has only been run on
+Apple Silicon. Tell us how it goes on yours!
 
 ## Preparing the game files
 
