@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Package a Linux or Windows (MSYS2 MINGW64) build (run ./build.sh first).
+#   tools/package-generic.sh v1.0.0
+#     Linux:   build/pkg/BuffasBilverkstad-v1.0.0-Linux-<arch>.tar.gz (+ .sha256)
+#     Windows: build/pkg/BuffasBilverkstad-v1.0.0-Windows-<arch>.zip (+ .sha256), with the DLLs it needs
+# Starts the packaged program once (--version) and checks that no local path or game file ended up in it.
+set -euo pipefail
+
+VER=${1:?usage: tools/package-generic.sh <version tag, e.g. v1.0.0>}
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+SVM=$ROOT/build/scummvm-2026.4.0
+OUT=$ROOT/build/pkg
+ARCH=$(uname -m)
+case $(uname -s) in
+	Linux) OS=Linux EXE=scummvm ;;
+	MINGW64*) OS=Windows EXE=scummvm.exe ;;
+	*) echo "only for Linux and the MSYS2 MINGW64 shell (macOS: tools/package-macos.sh)" >&2; exit 1 ;;
+esac
+[[ -x $SVM/$EXE ]] || { echo "build first: ./build.sh" >&2; exit 1; }
+NAME=BuffasBilverkstad-$VER-$OS-$ARCH
+D=$OUT/$NAME
+rm -rf "$D" "$OUT/$NAME".*
+mkdir -p "$D"
+
+# ScummVM's own layout: program, themes, fonts, engine data, licences
+(cd "$SVM" && rm -rf dist-generic && make dist-generic >/dev/null)
+G=$SVM/dist-generic/scummvm
+mv "$G/doc" "$D/scummvm-doc"
+if [[ $OS == Windows ]]; then
+	# Windows looks for its data next to the program
+	mkdir "$D/Buffas Bilverkstad"
+	mv "$G"/data/* "$D/Buffas Bilverkstad/"
+	mv "$G/$EXE" "$D/Buffas Bilverkstad/Buffas Bilverkstad.exe"
+	ldd "$D/Buffas Bilverkstad/Buffas Bilverkstad.exe" | awk '$3 ~ /^\/mingw64\//{print $3}' | sort -u |
+		while read -r dll; do cp "$dll" "$D/Buffas Bilverkstad/"; done
+	(cd "$D/Buffas Bilverkstad" && env -i PATH=/c/Windows/System32:/c/Windows SYSTEMROOT="${SYSTEMROOT:-C:\\Windows}" ./Buffas\ Bilverkstad.exe --version)
+else
+	mv "$G/data" "$D/data"
+	mv "$G/$EXE" "$D/data/scummvm"
+	cp "$ROOT/tools/linux-start.sh" "$D/buffas-bilverkstad"
+	cp "$ROOT/tools/copy-game-from-iso.sh" "$D/"
+	chmod 755 "$D/buffas-bilverkstad" "$D/copy-game-from-iso.sh" "$D/data/scummvm"
+	echo "Libraries it needs:"
+	ldd "$D/data/scummvm" | awk '{print "  " $1}'
+	"$D/buffas-bilverkstad" --version
+fi
+rm -rf "$SVM/dist-generic"
+cp "$ROOT"/{LICENSE,README.md,INSTALL.md,CHANGELOG.md} "$D/"
+"$ROOT/tools/source-note.sh" "$VER" > "$D/SOURCE.txt"
+
+if grep -rlaE "/User[s]/|/hom[e]/[a-z]|$(id -un | sed 's/^root$/NO-SUCH-NAME/')" "$D" | grep -v 'scummvm-doc'; then
+	echo "local path or user name found in the package (above); not packing" >&2
+	exit 1
+fi
+if find "$D" -iname '*.dxr' -o -iname '*.cxt' -o -iname '*.cst' -o -iname '*.x32' -o -iname '*.iso' -o -iname 'mulle32*' | grep .; then
+	echo "game file found in the package (above); not packing" >&2
+	exit 1
+fi
+
+cd "$OUT"
+if [[ $OS == Windows ]]; then F=$NAME.zip; zip -qr "$F" "$NAME"; else F=$NAME.tar.gz; tar czf "$F" "$NAME"; fi
+sha256sum "$F" > "$F.sha256"
+echo "Packaged build/pkg/$F"
+cat "$F.sha256"

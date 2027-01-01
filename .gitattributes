@@ -1,0 +1,6 @@
+# Patches and scripts must keep their exact line endings, also on Windows
+*.patch -text
+*.sh text eol=lf
+*.pl text eol=lf
+build.sh text eol=lf
+run.sh text eol=lf
